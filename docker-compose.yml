@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: pronto
+      POSTGRES_USER: pronto_user
+      POSTGRES_PASSWORD: pronto_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/main/resources/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - ./src/main/resources/db/data.sql:/docker-entrypoint-initdb.d/data.sql
+
+  backend:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/pronto
+      DB_USER: pronto_user
+      DB_PASS: pronto_pass
+      JWT_SECRET: your-256-bit-secret-replace-in-production
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

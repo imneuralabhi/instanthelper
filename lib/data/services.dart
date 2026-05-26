@@ -1,0 +1,120 @@
+class Service {
+  final String id;
+  final String name;
+  final String emoji;
+  final String description;
+  final int startingPrice;
+  final String duration;
+  final double rating;
+  final int reviewCount;
+  final String category;
+  final bool popular;
+
+  const Service({
+    required this.id,
+    required this.name,
+    required this.emoji,
+    required this.description,
+    required this.startingPrice,
+    required this.duration,
+    required this.rating,
+    required this.reviewCount,
+    required this.category,
+    this.popular = false,
+  });
+}
+
+class Booking {
+  final String id;
+  final String serviceName;
+  final String workerName;
+  final double workerRating;
+  final String date;
+  final String time;
+  final String status;
+  final int price;
+  final String address;
+
+  const Booking({
+    required this.id,
+    required this.serviceName,
+    required this.workerName,
+    required this.workerRating,
+    required this.date,
+    required this.time,
+    required this.status,
+    required this.price,
+    required this.address,
+  });
+}
+
+class WorkerJob {
+  final String id;
+  final String customerName;
+  final String service;
+  final String address;
+  final String time;
+  final int price;
+  final String status;
+  final String distance;
+
+  const WorkerJob({
+    required this.id,
+    required this.customerName,
+    required this.service,
+    required this.address,
+    required this.time,
+    required this.price,
+    required this.status,
+    required this.distance,
+  });
+}
+
+const List<Service> kServices = [
+  Service(id: 'bathroom-cleaning', name: 'Bathroom Cleaning', emoji: '🚿', description: 'Deep clean and sanitize your bathroom — tiles, commode, basin, mirror, and floors.', startingPrice: 299, duration: '1-2 hrs', rating: 4.8, reviewCount: 2340, category: 'Cleaning', popular: true),
+  Service(id: 'utensil-cleaning', name: 'Utensil Cleaning', emoji: '🫙', description: 'Thorough cleaning of all utensils, vessels, and kitchen tools.', startingPrice: 199, duration: '1-1.5 hrs', rating: 4.7, reviewCount: 1820, category: 'Cleaning'),
+  Service(id: 'deep-cleaning', name: 'Deep Clean', emoji: '🧹', description: 'Full-home deep cleaning including walls, ceilings, fans, fixtures, and floors.', startingPrice: 499, duration: '4-6 hrs', rating: 4.9, reviewCount: 4120, category: 'Cleaning', popular: true),
+  Service(id: 'laundry', name: 'Laundry Help', emoji: '👕', description: 'Washing, drying, and folding of clothes. Pick up and delivery available.', startingPrice: 249, duration: '2-3 hrs', rating: 4.6, reviewCount: 987, category: 'Laundry'),
+  Service(id: 'maid-services', name: 'Maid Services', emoji: '🧺', description: 'Regular daily or weekly home cleaning and maintenance by trusted professionals.', startingPrice: 499, duration: '2-4 hrs', rating: 4.8, reviewCount: 5630, category: 'Cleaning', popular: true),
+  Service(id: 'ac-repair', name: 'AC Repair', emoji: '❄️', description: 'AC servicing, gas refilling, cleaning, and repair by certified technicians.', startingPrice: 499, duration: '1-2 hrs', rating: 4.7, reviewCount: 3210, category: 'AC Repair'),
+  Service(id: 'electrician', name: 'Electrician', emoji: '⚡', description: 'Wiring, switch repairs, fan installation, and all electrical work.', startingPrice: 299, duration: '1-3 hrs', rating: 4.8, reviewCount: 2890, category: 'Repairs'),
+  Service(id: 'plumbing', name: 'Plumbing', emoji: '🔧', description: 'Pipe repairs, tap fitting, blockage clearing, and all plumbing needs.', startingPrice: 349, duration: '1-2 hrs', rating: 4.7, reviewCount: 2150, category: 'Repairs'),
+  Service(id: 'kitchen-cleaning', name: 'Kitchen Cleaning', emoji: '🍳', description: 'Deep clean of kitchen surfaces, chimney, stove, sink, tiles, and shelves.', startingPrice: 399, duration: '1.5-3 hrs', rating: 4.8, reviewCount: 1760, category: 'Cleaning', popular: true),
+  Service(id: 'pest-control', name: 'Pest Control', emoji: '🪳', description: 'Safe and effective pest control for cockroaches, ants, and mosquitoes.', startingPrice: 699, duration: '2-3 hrs', rating: 4.6, reviewCount: 840, category: 'Pest Control'),
+  Service(id: 'salon-at-home', name: 'Salon at Home', emoji: '💇', description: 'Haircut, grooming, and beauty services delivered at your doorstep.', startingPrice: 349, duration: '1-2 hrs', rating: 4.7, reviewCount: 1210, category: 'Beauty'),
+];
+
+const List<String> kCategories = ['All', 'Cleaning', 'Laundry', 'Repairs', 'Pest Control', 'Beauty', 'AC Repair'];
+
+const List<Booking> kMockBookings = [
+  Booking(id: 'b1', serviceName: 'Deep Cleaning', workerName: 'Raju Kumar', workerRating: 4.9, date: '25 May 2026', time: '10:00 AM', status: 'upcoming', price: 999, address: 'Koramangala, Bangalore'),
+  Booking(id: 'b2', serviceName: 'AC Repair', workerName: 'Suresh Reddy', workerRating: 4.8, date: '20 May 2026', time: '2:00 PM', status: 'completed', price: 499, address: 'Koramangala, Bangalore'),
+  Booking(id: 'b3', serviceName: 'Bathroom Cleaning', workerName: 'Meena Devi', workerRating: 4.7, date: '15 May 2026', time: '9:00 AM', status: 'completed', price: 299, address: 'Koramangala, Bangalore'),
+];
+
+const List<WorkerJob> kMockWorkerJobs = [
+  WorkerJob(id: 'j1', customerName: 'Priya Sharma', service: 'Deep Cleaning', address: 'Koramangala, Bangalore', time: '10:00 AM - 2:00 PM', price: 999, status: 'new', distance: '1.2 km'),
+  WorkerJob(id: 'j2', customerName: 'Anil Gupta', service: 'AC Repair', address: 'Indiranagar, Bangalore', time: '3:00 PM - 5:00 PM', price: 499, status: 'new', distance: '2.8 km'),
+  WorkerJob(id: 'j3', customerName: 'Sunita Rao', service: 'Bathroom Cleaning', address: 'HSR Layout, Bangalore', time: '11:00 AM - 1:00 PM', price: 299, status: 'active', distance: '0.8 km'),
+];
+
+Map<String, String> kServiceCardColors = {
+  'bathroom-cleaning': 'cleaning',
+  'utensil-cleaning': 'maid',
+  'deep-cleaning': 'cleaning',
+  'laundry': 'laundry',
+  'maid-services': 'maid',
+  'ac-repair': 'plumbing',
+  'electrician': 'electrician',
+  'plumbing': 'plumbing',
+  'kitchen-cleaning': 'kitchen',
+  'pest-control': 'cleaning',
+  'salon-at-home': 'maid',
+};
+
+Map<String, Map<String, String>> kBadges = {
+  'deep-cleaning': {'label': 'HOT', 'color': 'red'},
+  'electrician': {'label': 'NEW', 'color': 'blue'},
+  'maid-services': {'label': 'HOT', 'color': 'red'},
+  'kitchen-cleaning': {'label': 'NEW', 'color': 'blue'},
+};

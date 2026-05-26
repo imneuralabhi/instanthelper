@@ -1,0 +1,47 @@
+[
+  {
+    "id": "worker-001",
+    "workerId": "WRK1024",
+    "name": "Rajesh Kumar",
+    "phone": "9876543210",
+    "email": "rajesh@pronto.com",
+    "profileImageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+    "isAvailable": true,
+    "isVerified": true,
+    "rating": 4.8,
+    "totalJobs": 342,
+    "fcmToken": null,
+    "createdAt": "2023-06-15T10:00:00",
+    "updatedAt": "2024-01-20T08:00:00"
+  },
+  {
+    "id": "worker-002",
+    "workerId": "WRK1025",
+    "name": "Priya Sharma",
+    "phone": "9876543211",
+    "email": "priya@pronto.com",
+    "profileImageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+    "isAvailable": false,
+    "isVerified": true,
+    "rating": 4.9,
+    "totalJobs": 521,
+    "fcmToken": null,
+    "createdAt": "2023-04-20T10:00:00",
+    "updatedAt": "2024-01-19T18:00:00"
+  },
+  {
+    "id": "worker-003",
+    "workerId": "WRK1026",
+    "name": "Amit Patel",
+    "phone": "9876543212",
+    "email": "amit@pronto.com",
+    "profileImageUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200",
+    "isAvailable": true,
+    "isVerified": true,
+    "rating": 4.6,
+    "totalJobs": 189,
+    "fcmToken": null,
+    "createdAt": "2023-09-10T10:00:00",
+    "updatedAt": "2024-01-21T07:30:00"
+  }
+]

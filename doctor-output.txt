@@ -1,0 +1,39 @@
+﻿[ΓêÜ] Flutter (Channel stable, 3.44.0, on Microsoft Windows [Version 10.0.26200.8457], locale en-IN) [1,242ms]
+    ΓÇó Flutter version 3.44.0 on channel stable at C:\Users\abhim\Downloads\flutter
+    ΓÇó Upstream repository https://github.com/flutter/flutter.git
+    ΓÇó Framework revision 559ffa3f75 (9 days ago), 2026-05-15 14:13:13 -0700
+    ΓÇó Engine revision 4c525dac5e
+    ΓÇó Dart version 3.12.0
+    ΓÇó DevTools version 2.57.0
+    ΓÇó Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[ΓêÜ] Windows Version (Windows 11 or higher, 25H2, 2009) [2.6s]
+
+[!] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [1,412ms]
+    ΓÇó Android SDK at C:\Users\abhim\AppData\Local\Android\Sdk
+    ΓÇó Emulator version 36.5.11.0 (build_id 15261927) (CL:N/A)
+    X cmdline-tools component is missing.
+      Try installing or updating Android Studio.
+      Alternatively, download the tools from https://developer.android.com/studio#command-line-tools-only and make sure to set the ANDROID_HOME environment variable.
+      See https://developer.android.com/studio/command-line for more details.
+    X Android license status unknown.
+      Run `flutter doctor --android-licenses` to accept the SDK licenses.
+      See https://flutter.dev/to/windows-android-setup for more details.
+
+[ΓêÜ] Chrome - develop for the web [1,013ms]
+    ΓÇó Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[X] Visual Studio - develop Windows apps [1,013ms]
+    X Visual Studio not installed; this is necessary to develop Windows apps.
+      Download at https://visualstudio.microsoft.com/downloads/.
+      Please install the "Desktop development with C++" workload, including all of its default components
+
+[ΓêÜ] Connected device (3 available) [175ms]
+    ΓÇó Windows (desktop) ΓÇó windows ΓÇó windows-x64    ΓÇó Microsoft Windows [Version 10.0.26200.8457]
+    ΓÇó Chrome (web)      ΓÇó chrome  ΓÇó web-javascript ΓÇó Google Chrome 148.0.7778.179
+    ΓÇó Edge (web)        ΓÇó edge    ΓÇó web-javascript ΓÇó Microsoft Edge 148.0.3967.83
+
+[ΓêÜ] Network resources [1,827ms]
+    ΓÇó All expected network resources are available.
+
+! Doctor found issues in 2 categories.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "banner-001",
+    "title": "Summer Cleaning Sale!",
+    "subtitle": "Get 40% off on all cleaning services this season. Book now!",
+    "imageUrl": "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800",
+    "ctaText": "Book Now",
+    "ctaAction": "/services/category/Cleaning",
+    "isActive": true,
+    "displayOrder": 0
+  },
+  {
+    "id": "banner-002",
+    "title": "Refer & Earn ₹50",
+    "subtitle": "Share your code with friends and earn wallet cashback on every booking.",
+    "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",
+    "ctaText": "Share Now",
+    "ctaAction": "/referral",
+    "isActive": true,
+    "displayOrder": 1
+  },
+  {
+    "id": "banner-003",
+    "title": "AC Service Special",
+    "subtitle": "Beat the heat! AC servicing starting at just ₹599. Limited slots available.",
+    "imageUrl": "https://images.unsplash.com/photo-1635048424329-a9bfb146d4cc?w=800",
+    "ctaText": "Book AC Service",
+    "ctaAction": "/services/category/AC Repair",
+    "isActive": true,
+    "displayOrder": 2
+  }
+]
