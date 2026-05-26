@@ -1,3 +1,57 @@
+# InstantHelper (Pronto)
+
+InstantHelper is a Flutter + Spring Boot on-demand home services app with customer and worker experiences.
+
+## Requirements
+
+- Flutter SDK (stable)
+- Java 17+ (for backend)
+- Android Studio or VS Code (optional)
+
+## Setup
+
+Frontend:
+
+```bash
+flutter pub get
+```
+
+Backend:
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Notes:
+
+- Create a local `.env` as needed for secrets. It is intentionally not committed.
+- Backend config lives in `backend/src/main/resources/application.properties`.
+
+## Run
+
+```bash
+flutter run
+```
+
+## Build (Android)
+
+```bash
+flutter build apk
+```
+
+## Contributing
+
+1. Fork the repo and create a feature branch.
+2. Keep changes focused and add tests where applicable.
+3. Open a pull request with a clear description.
+
+## Contributors
+
+- Abhimanyu (imneuralabhi)
+
+---
+
 # Pronto - Production App Generation Prompt
 
 Use this prompt inside your IDE or AI builder to generate architecture, APIs, authentication, deployment configs, and production-ready structure for a complete on-demand home services platform.
