@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'screens/main_shell.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://kdudycvqarfrpmurrkxz.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkdWR5Y3ZxYXJmcnBtdXJya3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjYzNTcsImV4cCI6MjA5NTQ0MjM1N30.tO2SvvmeMz-kJLOwXpauTDMx-Lb3KDUkMKVeU_M6t5c',
+  );
+
   runApp(const MyApp());
 }
 

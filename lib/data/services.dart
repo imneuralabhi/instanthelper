@@ -10,7 +10,7 @@ class Service {
   final String category;
   final bool popular;
 
-  const Service({
+  Service({
     required this.id,
     required this.name,
     required this.emoji,
@@ -22,6 +22,21 @@ class Service {
     required this.category,
     this.popular = false,
   });
+
+  factory Service.fromSupabase(Map<String, dynamic> row) {
+    return Service(
+      id: row['id']?.toString() ?? '',
+      name: row['name'] ?? '',
+      emoji: '🔧',
+      description: row['subtitle'] ?? '',
+      startingPrice: (row['price'] as num?)?.toInt() ?? 0,
+      duration: '1-2 hrs',
+      rating: (row['rating'] as num?)?.toDouble() ?? 0.0,
+      reviewCount: (row['reviews'] as num?)?.toInt() ?? 0,
+      category: row['category'] ?? 'General',
+      popular: row['tag'] == 'Popular',
+    );
+  }
 }
 
 class Booking {
@@ -70,7 +85,7 @@ class WorkerJob {
   });
 }
 
-const List<Service> kServices = [
+final List<Service> kServices = [
   Service(id: 'bathroom-cleaning', name: 'Bathroom Cleaning', emoji: '🚿', description: 'Deep clean and sanitize your bathroom — tiles, commode, basin, mirror, and floors.', startingPrice: 299, duration: '1-2 hrs', rating: 4.8, reviewCount: 2340, category: 'Cleaning', popular: true),
   Service(id: 'utensil-cleaning', name: 'Utensil Cleaning', emoji: '🫙', description: 'Thorough cleaning of all utensils, vessels, and kitchen tools.', startingPrice: 199, duration: '1-1.5 hrs', rating: 4.7, reviewCount: 1820, category: 'Cleaning'),
   Service(id: 'deep-cleaning', name: 'Deep Clean', emoji: '🧹', description: 'Full-home deep cleaning including walls, ceilings, fans, fixtures, and floors.', startingPrice: 499, duration: '4-6 hrs', rating: 4.9, reviewCount: 4120, category: 'Cleaning', popular: true),
@@ -86,16 +101,16 @@ const List<Service> kServices = [
 
 const List<String> kCategories = ['All', 'Cleaning', 'Laundry', 'Repairs', 'Pest Control', 'Beauty', 'AC Repair'];
 
-const List<Booking> kMockBookings = [
-  Booking(id: 'b1', serviceName: 'Deep Cleaning', workerName: 'Raju Kumar', workerRating: 4.9, date: '25 May 2026', time: '10:00 AM', status: 'upcoming', price: 999, address: 'Koramangala, Bangalore'),
-  Booking(id: 'b2', serviceName: 'AC Repair', workerName: 'Suresh Reddy', workerRating: 4.8, date: '20 May 2026', time: '2:00 PM', status: 'completed', price: 499, address: 'Koramangala, Bangalore'),
-  Booking(id: 'b3', serviceName: 'Bathroom Cleaning', workerName: 'Meena Devi', workerRating: 4.7, date: '15 May 2026', time: '9:00 AM', status: 'completed', price: 299, address: 'Koramangala, Bangalore'),
+final List<Booking> kMockBookings = [
+  const Booking(id: 'b1', serviceName: 'Deep Cleaning', workerName: 'Raju Kumar', workerRating: 4.9, date: '25 May 2026', time: '10:00 AM', status: 'upcoming', price: 999, address: 'Koramangala, Bangalore'),
+  const Booking(id: 'b2', serviceName: 'AC Repair', workerName: 'Suresh Reddy', workerRating: 4.8, date: '20 May 2026', time: '2:00 PM', status: 'completed', price: 499, address: 'Koramangala, Bangalore'),
+  const Booking(id: 'b3', serviceName: 'Bathroom Cleaning', workerName: 'Meena Devi', workerRating: 4.7, date: '15 May 2026', time: '9:00 AM', status: 'completed', price: 299, address: 'Koramangala, Bangalore'),
 ];
 
-const List<WorkerJob> kMockWorkerJobs = [
-  WorkerJob(id: 'j1', customerName: 'Priya Sharma', service: 'Deep Cleaning', address: 'Koramangala, Bangalore', time: '10:00 AM - 2:00 PM', price: 999, status: 'new', distance: '1.2 km'),
-  WorkerJob(id: 'j2', customerName: 'Anil Gupta', service: 'AC Repair', address: 'Indiranagar, Bangalore', time: '3:00 PM - 5:00 PM', price: 499, status: 'new', distance: '2.8 km'),
-  WorkerJob(id: 'j3', customerName: 'Sunita Rao', service: 'Bathroom Cleaning', address: 'HSR Layout, Bangalore', time: '11:00 AM - 1:00 PM', price: 299, status: 'active', distance: '0.8 km'),
+final List<WorkerJob> kMockWorkerJobs = [
+  const WorkerJob(id: 'j1', customerName: 'Priya Sharma', service: 'Deep Cleaning', address: 'Koramangala, Bangalore', time: '10:00 AM - 2:00 PM', price: 999, status: 'new', distance: '1.2 km'),
+  const WorkerJob(id: 'j2', customerName: 'Anil Gupta', service: 'AC Repair', address: 'Indiranagar, Bangalore', time: '3:00 PM - 5:00 PM', price: 499, status: 'new', distance: '2.8 km'),
+  const WorkerJob(id: 'j3', customerName: 'Sunita Rao', service: 'Bathroom Cleaning', address: 'HSR Layout, Bangalore', time: '11:00 AM - 1:00 PM', price: 299, status: 'active', distance: '0.8 km'),
 ];
 
 Map<String, String> kServiceCardColors = {

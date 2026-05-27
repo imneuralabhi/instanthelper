@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../data/dummy_data.dart';
+import '../services/supabase_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../widgets/scale_on_press.dart';
 
 class BookingConfirmScreen extends StatefulWidget {
@@ -27,6 +29,7 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
   bool _couponApplied = false;
   final TextEditingController _couponController = TextEditingController();
   int _selectedAddressIndex = 0;
+  bool _isBooking = false;
 
   double get _platformFee => 29;
   double get _total => widget.service.price - _discount + _platformFee;
@@ -56,9 +59,43 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
     }
   }
 
-  void _confirmBooking() {
+  Future<void> _confirmBooking() async {
+    if (_isBooking) return;
+    setState(() => _isBooking = true);
+
     final random = Random();
-    final bookingId = 'BK${100 + random.nextInt(900)}';
+    final fallbackId = 'BK${100 + random.nextInt(900)}';
+    String bookingId = fallbackId;
+
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      final addressId = kAddresses[_selectedAddressIndex].label; // use label as placeholder
+
+      if (userId != null) {
+        final booking = await SupabaseService.createBooking({
+          'user_id': userId,
+          'service_id': widget.service.id,
+          'address_id': addressId,
+          'booking_number': fallbackId,
+          'base_amount': widget.service.price,
+          'discount_amount': _discount,
+          'final_amount': _total,
+          'payment_method': _paymentMethod,
+          'payment_status': 'PENDING',
+          'coupon_code': _couponApplied ? _couponController.text.trim().toUpperCase() : null,
+          'status': 'REQUESTED',
+        });
+        if (booking != null) {
+          bookingId = booking.bookingNumber;
+        }
+      }
+    } catch (_) {
+      // silently fall back to local ID
+    } finally {
+      if (mounted) setState(() => _isBooking = false);
+    }
+
+    if (!mounted) return;
     showModalBottomSheet(
       isDismissible: false,
       enableDrag: false,
@@ -368,16 +405,26 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: ScaleOnPress(
-                  onTap: _confirmBooking,
+                  onTap: _isBooking ? () {} : _confirmBooking,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: _isBooking ? null : () {},
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: const Text(
-                      'Confirm Booking',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
+                    child: _isBooking
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text(
+                            'Confirm Booking',
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
                   ),
                 ),
               ),

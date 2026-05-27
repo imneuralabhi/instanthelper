@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 class WalletModel {
   final String id;
   final String ownerId;

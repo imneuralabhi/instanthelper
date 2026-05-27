@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../constants/colors.dart';
 import '../../context/app_state.dart';
 import '../../data/services.dart';
@@ -30,9 +31,32 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   bool _isLoadingServices = true;
   final List<String> _recentSearches = ['AC Repair', 'Bathroom Cleaning', 'Pest Control', 'Salon at Home'];
 
+  List<Service> _services = kServices;
+  bool _loading = false;
+
+  Future<void> _loadServices() async {
+    setState(() => _loading = true);
+    try {
+      final client = Supabase.instance.client;
+      final rows = await client.from('services').select();
+      debugPrint('Supabase services count: ${rows.length}');
+      if (rows.isNotEmpty) {
+        setState(() {
+          _services = (rows as List)
+            .map((r) => Service.fromSupabase(r))
+            .toList();
+        });
+      }
+    } catch (e) {
+      debugPrint('Supabase error: $e');
+    }
+    setState(() => _loading = false);
+  }
+
   @override
   void initState() {
     super.initState();
+    _loadServices();
     _searchController.addListener(() => setState(() => _search = _searchController.text));
     _offerTimer = Timer.periodic(const Duration(seconds: 4), (_) {
       if (!mounted) return;
@@ -54,7 +78,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   }
 
   List<Service> get _filtered {
-    return kServices.where((s) {
+    return _services.where((s) {
       final matchCat = _selectedCat == 'All' || s.category == _selectedCat;
       final matchSearch = s.name.toLowerCase().contains(_search.toLowerCase());
       return matchCat && matchSearch;
