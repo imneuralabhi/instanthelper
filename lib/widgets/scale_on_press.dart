@@ -49,6 +49,7 @@ class _ScaleOnPressState extends State<ScaleOnPress>
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _controller.animateTo(0.96, duration: const Duration(milliseconds: 60)),
         onTapUp: (_) {
           _controller.animateTo(1.0, duration: const Duration(milliseconds: 60));
@@ -57,7 +58,7 @@ class _ScaleOnPressState extends State<ScaleOnPress>
         onTapCancel: () => _controller.animateTo(1.0, duration: const Duration(milliseconds: 60)),
         child: ScaleTransition(
           scale: _scaleAnimation,
-          child: widget.child,
+          child: IgnorePointer(child: widget.child),
         ),
       ),
     );
