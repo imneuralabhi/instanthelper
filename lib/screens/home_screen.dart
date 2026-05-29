@@ -128,24 +128,30 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            ListTile(
-              leading: const Icon(Icons.my_location, color: Color(0xFFE8470A)),
-              title: const Text('Current Location'),
-              subtitle: const Text('Using GPS'),
-              onTap: () {
-                setState(() => _selectedLocation = 'Current Location');
-                Navigator.pop(context);
-              },
-            ),
-            ...kAddresses.map(
-              (addr) => ListTile(
-                leading: const Icon(Icons.location_on, color: Color(0xFFE8470A)),
-                title: Text(addr.label),
-                subtitle: Text(addr.fullAddress),
+            Material(
+              color: Colors.transparent,
+              child: ListTile(
+                leading: const Icon(Icons.my_location, color: Color(0xFFE8470A)),
+                title: const Text('Current Location'),
+                subtitle: const Text('Using GPS'),
                 onTap: () {
-                  setState(() => _selectedLocation = addr.label);
+                  setState(() => _selectedLocation = 'Current Location');
                   Navigator.pop(context);
                 },
+              ),
+            ),
+            ...kAddresses.map(
+              (addr) => Material(
+                color: Colors.transparent,
+                child: ListTile(
+                  leading: const Icon(Icons.location_on, color: Color(0xFFE8470A)),
+                  title: Text(addr.label),
+                  subtitle: Text(addr.fullAddress),
+                  onTap: () {
+                    setState(() => _selectedLocation = addr.label);
+                    Navigator.pop(context);
+                  },
+                ),
               ),
             ),
           ],

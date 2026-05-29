@@ -46,34 +46,51 @@ class BookingModel {
   });
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
+    final now = DateTime.now();
+    // Derive a short display number from the UUID if bookingNumber is absent
+    final rawId = json['id'] as String? ?? '';
+    final displayNumber = json['bookingNumber'] as String? ??
+        (rawId.length >= 6
+            ? 'BK${rawId.substring(0, 6).toUpperCase()}'
+            : 'BK000000');
+
     return BookingModel(
-      id: json['id'] as String,
-      bookingNumber: json['bookingNumber'] as String,
-      userId: json['userId'] as String,
+      id: rawId,
+      bookingNumber: displayNumber,
+      userId: json['userId'] as String? ?? '',
       workerId: json['workerId'] as String?,
-      serviceId: json['serviceId'] as String,
-      addressId: json['addressId'] as String,
+      // Simplified schema stores name, not a FK id
+      serviceId: json['serviceId'] as String? ??
+          json['serviceName'] as String? ?? '',
+      addressId: json['addressId'] as String? ?? '',
       slotId: json['slotId'] as String?,
       status: json['status'] as String? ?? 'REQUESTED',
       scheduledAt: json['scheduledAt'] != null
-          ? DateTime.parse(json['scheduledAt'] as String)
+          ? DateTime.tryParse(json['scheduledAt'] as String)
           : null,
       startedAt: json['startedAt'] != null
-          ? DateTime.parse(json['startedAt'] as String)
+          ? DateTime.tryParse(json['startedAt'] as String)
           : null,
       completedAt: json['completedAt'] != null
-          ? DateTime.parse(json['completedAt'] as String)
+          ? DateTime.tryParse(json['completedAt'] as String)
           : null,
-      baseAmount: (json['baseAmount'] as num).toDouble(),
+      // Simplified schema has a single 'amount' column
+      baseAmount: (json['baseAmount'] as num?)?.toDouble() ??
+          (json['amount'] as num?)?.toDouble() ?? 0,
       discountAmount: (json['discountAmount'] as num?)?.toDouble() ?? 0,
-      finalAmount: (json['finalAmount'] as num).toDouble(),
+      finalAmount: (json['finalAmount'] as num?)?.toDouble() ??
+          (json['amount'] as num?)?.toDouble() ?? 0,
       paymentMethod: json['paymentMethod'] as String?,
       paymentStatus: json['paymentStatus'] as String? ?? 'PENDING',
       couponCode: json['couponCode'] as String?,
       notes: json['notes'] as String?,
       completionImageUrl: json['completionImageUrl'] as String?,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      updatedAt: DateTime.parse(json['updatedAt'] as String),
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'] as String) ?? now
+          : now,
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.tryParse(json['updatedAt'] as String) ?? now
+          : now,
     );
   }
 

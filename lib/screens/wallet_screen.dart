@@ -285,26 +285,29 @@ class _WalletScreenState extends State<WalletScreen> {
               )
             else if (_transactions.isEmpty)
               // Fall back to dummy transactions when Supabase returns nothing
-              ...kTransactions.map((tx) => ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: tx.color.withOpacity(0.1),
-                      child: Icon(
-                          tx.isCredit ? Icons.add : Icons.remove,
-                          color: tx.color,
-                          size: 20),
-                    ),
-                    title: Text(tx.description,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w500, fontSize: 14)),
-                    subtitle: Text(tx.date,
+              ...kTransactions.map((tx) => Material(
+                    color: Colors.transparent,
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: tx.color.withOpacity(0.1),
+                        child: Icon(
+                            tx.isCredit ? Icons.add : Icons.remove,
+                            color: tx.color,
+                            size: 20),
+                      ),
+                      title: Text(tx.description,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w500, fontSize: 14)),
+                      subtitle: Text(tx.date,
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 12)),
+                      trailing: Text(
+                        '${tx.isCredit ? '+' : '-'}₹${tx.amount.replaceAll('₹', '')}',
                         style: TextStyle(
-                            color: Colors.grey.shade600, fontSize: 12)),
-                    trailing: Text(
-                      '${tx.isCredit ? '+' : '-'}₹${tx.amount.replaceAll('₹', '')}',
-                      style: TextStyle(
-                          color: tx.color,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15),
+                            color: tx.color,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 15),
+                      ),
                     ),
                   ))
             else
@@ -313,27 +316,30 @@ class _WalletScreenState extends State<WalletScreen> {
                 final color = isCredit
                     ? const Color(0xFF22C55E)
                     : const Color(0xFFEF4444);
-                return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: color.withOpacity(0.1),
-                    child: Icon(tx.typeIcon, color: color, size: 20),
-                  ),
-                  title: Text(
-                    tx.description ?? tx.type,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w500, fontSize: 14),
-                  ),
-                  subtitle: Text(
-                    tx.createdAt.toLocal().toString().substring(0, 10),
-                    style:
-                        TextStyle(color: Colors.grey.shade600, fontSize: 12),
-                  ),
-                  trailing: Text(
-                    tx.amountDisplay,
-                    style: TextStyle(
-                        color: color,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15),
+                return Material(
+                  color: Colors.transparent,
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: color.withOpacity(0.1),
+                      child: Icon(tx.typeIcon, color: color, size: 20),
+                    ),
+                    title: Text(
+                      tx.description ?? tx.type,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w500, fontSize: 14),
+                    ),
+                    subtitle: Text(
+                      tx.createdAt.toLocal().toString().substring(0, 10),
+                      style:
+                          TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                    ),
+                    trailing: Text(
+                      tx.amountDisplay,
+                      style: TextStyle(
+                          color: color,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15),
+                    ),
                   ),
                 );
               }),

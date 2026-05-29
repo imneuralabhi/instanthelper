@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'screens/customer_auth_screen.dart';
 import 'screens/main_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await Supabase.initialize(
     url: 'https://kdudycvqarfrpmurrkxz.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkdWR5Y3ZxYXJmcnBtdXJya3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjYzNTcsImV4cCI6MjA5NTQ0MjM1N30.tO2SvvmeMz-kJLOwXpauTDMx-Lb3KDUkMKVeU_M6t5c',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkdWR5Y3ZxYXJmcnBtdXJya3h6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NjYzNTcsImV4cCI6MjA5NTQ0MjM1N30.tO2SvvmeMz-kJLOwXpauTDMx-Lb3KDUkMKVeU_M6t5c',
   );
-
-  runApp(const MyApp());
+  final session = Supabase.instance.client.auth.currentSession;
+  runApp(MyApp(session: session));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.session});
+
+  final Session? session;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +83,7 @@ class MyApp extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               width: 1,
             ),
           ),
@@ -103,7 +106,7 @@ class MyApp extends StatelessWidget {
           elevation: 0,
         ),
       ),
-      home: const MainShell(),
+      home: session != null ? const MainShell() : const CustomerAuthScreen(),
     );
   }
 }

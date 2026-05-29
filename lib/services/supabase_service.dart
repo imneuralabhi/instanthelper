@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../data/services.dart';
 import '../models/booking_model.dart';
 import '../models/wallet_model.dart';
+import '../models/worker_model.dart';
 
 /// Centralised Supabase data-access layer.
 ///
@@ -71,10 +72,12 @@ class SupabaseService {
   // Bookings
   // ---------------------------------------------------------------------------
 
-  /// Creates a new booking row and returns the created [BookingModel].
+  /// Creates a new booking row and returns the raw DB row as a [Map].
   ///
   /// [data] should be a map with snake_case column names matching the DB schema.
-  static Future<BookingModel?> createBooking(
+  /// Returns the raw row so callers can read `id`, `service_name`, etc. directly
+  /// without relying on [BookingModel] (whose fields don't match this table).
+  static Future<Map<String, dynamic>?> createBooking(
       Map<String, dynamic> data) async {
     try {
       final row = await _client
@@ -82,7 +85,7 @@ class SupabaseService {
           .insert(data)
           .select()
           .single();
-      return BookingModel.fromJson(_toCamel(row));
+      return row;
     } catch (e, st) {
       debugPrint('[SupabaseService.createBooking] $e\n$st');
       return null;
@@ -184,6 +187,93 @@ class SupabaseService {
     } catch (e, st) {
       debugPrint('[SupabaseService.fetchTransactions] $e\n$st');
       return [];
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Workers
+  // ---------------------------------------------------------------------------
+
+  /// Queries workers table for an online, available worker matching the
+  /// service category. Uses the DB column [service_type] (not 'category').
+  static Future<Worker?> fetchWorkerByCategory(String category) async {
+    try {
+      final rows = await _client
+          .from('workers')
+          .select()
+          .eq('is_online', true)
+          .eq('service_type', category)   // DB column is service_type
+          .eq('status', 'available')      // only pick free workers
+          .limit(1);
+
+      if (rows == null || (rows as List).isEmpty) {
+        return null;
+      }
+      return Worker.fromJson(_toCamel(rows.first as Map<String, dynamic>));
+    } catch (e, st) {
+      debugPrint('[SupabaseService.fetchWorkerByCategory] ERROR: $e\n$st');
+      return null;
+    }
+  }
+
+  /// Assigns [workerName] to the booking's [professional_name] column
+  /// (the actual column that exists in the DB) and marks the worker as busy.
+  static Future<bool> assignWorker(
+    String bookingId,
+    String workerId,
+    String workerName,
+  ) async {
+    try {
+      // Write the worker's name into the booking row
+      await _client
+          .from('bookings')
+          .update({'professional_name': workerName})
+          .eq('id', bookingId);
+
+      // Mark the worker as busy so they won't be double-assigned
+      await _client
+          .from('workers')
+          .update({'status': 'busy'})
+          .eq('id', workerId);
+
+      return true;
+    } catch (e, st) {
+      debugPrint('[SupabaseService.assignWorker] ERROR: $e\n$st');
+      return false;
+    }
+  }
+
+  /// Fetches a specific booking by its ID.
+  static Future<BookingModel?> fetchBookingById(String bookingId) async {
+    try {
+      final row = await _client
+          .from('bookings')
+          .select()
+          .eq('id', bookingId)
+          .maybeSingle();
+
+      if (row == null) return null;
+      return BookingModel.fromJson(_toCamel(row as Map<String, dynamic>));
+    } catch (e, st) {
+      debugPrint('[SupabaseService.fetchBookingById] ERROR: $e\n$st');
+      return null;
+    }
+  }
+
+  /// Fetches a worker by their ID.
+  static Future<Worker?> fetchWorkerById(String workerId) async {
+    try {
+      final row = await _client
+          .from('workers')
+          .select()
+          .eq('id', workerId)
+          .maybeSingle();
+
+      if (row == null) return null;
+      return Worker.fromJson(_toCamel(row as Map<String, dynamic>));
+    } catch (e, st) {
+      debugPrint('[SupabaseService.fetchWorkerById] ERROR: $e\n$st');
+      return null;
     }
   }
 }
