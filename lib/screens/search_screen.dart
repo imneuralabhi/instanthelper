@@ -55,10 +55,10 @@ class _SearchScreenState extends State<SearchScreen> {
         title: Container(
           height: 40,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.08),
+            color: Colors.white.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               width: 1,
             ),
           ),
@@ -69,7 +69,7 @@ class _SearchScreenState extends State<SearchScreen> {
               style: const TextStyle(color: Colors.white, fontSize: 14),
               decoration: InputDecoration(
                 hintText: 'Search services...',
-                hintStyle: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 14),
+                hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 14),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -124,7 +124,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       color: const Color(0xFFFFF3EE),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFE8470A).withOpacity(0.12),
+                        color: const Color(0xFFE8470A).withValues(alpha: 0.12),
                         width: 1,
                       ),
                     ),

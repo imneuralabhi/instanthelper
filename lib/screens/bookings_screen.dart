@@ -47,7 +47,7 @@ class _BookingsScreenState extends State<BookingsScreen>
       ),
       body: TabBarView(
         controller: _tabController,
-        children: [
+        children: const [
           _BookingList(status: 'Upcoming'),
           _BookingList(status: 'Completed'),
           _BookingList(status: 'Cancelled'),
@@ -165,7 +165,7 @@ class _BookingCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: _getStatusColor().withOpacity(0.1),
+                    color: _getStatusColor().withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -407,12 +407,12 @@ class _RatingSheetState extends State<_RatingSheet> {
               hintText: 'Share your experience...',
               hintStyle: TextStyle(color: Colors.grey.shade400),
               filled: true,
-              fillColor: const Color(0xFFFFF3EE).withOpacity(0.2),
+              fillColor: const Color(0xFFFFF3EE).withValues(alpha: 0.2),
               contentPadding: const EdgeInsets.all(16),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: BorderSide(
-                  color: Colors.black.withOpacity(0.06),
+                  color: Colors.black.withValues(alpha: 0.06),
                   width: 1,
                 ),
               ),

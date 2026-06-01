@@ -1,13 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../data/dummy_data.dart';
-import '../models/worker_model.dart';
-import '../services/supabase_service.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../widgets/scale_on_press.dart';
-import 'customer_auth_screen.dart';
 
 class BookingConfirmScreen extends StatefulWidget {
   final ServiceModel service;
@@ -26,13 +21,12 @@ class BookingConfirmScreen extends StatefulWidget {
 }
 
 class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
-  String _couponCode = '';
+  final String _couponCode = '';
   double _discount = 0;
   String _paymentMethod = 'UPI';
   bool _couponApplied = false;
   final TextEditingController _couponController = TextEditingController();
   int _selectedAddressIndex = 0;
-  bool _isBooking = false;
 
   double get _platformFee => 29;
   double get _total => widget.service.price - _discount + _platformFee;
@@ -62,89 +56,13 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
     }
   }
 
-  Future<void> _confirmBooking() async {
-    if (_isBooking) return;
-    setState(() => _isBooking = true);
-
+  void _confirmBooking() {
     final random = Random();
-    final fallbackId = 'BK${100 + random.nextInt(900)}';
-    String bookingId = fallbackId;
-    String? createdBookingId;
-    Worker? assignedWorker;
-
-    try {
-      var userId = Supabase.instance.client.auth.currentUser?.id;
-      debugPrint('[BookingConfirm] userId=$userId');
-
-      if (userId == null) {
-        debugPrint('[BookingConfirm] User not logged in, redirecting to auth flow');
-        if (!mounted) return;
-        final authenticated = await Navigator.push<bool>(
-          context,
-          MaterialPageRoute(builder: (_) => const CustomerAuthScreen()),
-        );
-        if (authenticated != true) {
-          debugPrint('[BookingConfirm] Auth aborted or failed, cancelling booking creation');
-          setState(() => _isBooking = false);
-          return;
-        }
-        userId = Supabase.instance.client.auth.currentUser?.id;
-        debugPrint('[BookingConfirm] Auth successful. Refetched userId=$userId');
-      }
-
-      if (userId != null) {
-        final row = await SupabaseService.createBooking({
-          'user_id': userId,
-          'service_name': widget.service.name,
-          'date': widget.date,
-          'time': widget.time,
-          'amount': _total,
-          'status': 'confirmed',
-          'addons': _couponApplied
-              ? {'coupon': _couponController.text.trim().toUpperCase(),
-                 'discount': _discount,
-                 'payment_method': _paymentMethod}
-              : {'payment_method': _paymentMethod},
-        });
-        debugPrint('[BookingConfirm] createBooking row=$row');
-        if (row != null) {
-          final rawId = row['id'] as String? ?? '';
-          bookingId = rawId.length >= 6
-              ? 'BK${rawId.substring(0, 6).toUpperCase()}'
-              : fallbackId;
-          createdBookingId = rawId;
-        }
-      } else {
-        debugPrint('[BookingConfirm] ⚠ User id is still null after login flow');
-      }
-
-      // Fetch and assign an online worker for the service category.
-      debugPrint('[BookingConfirm] Fetching worker for category="${widget.service.category}"');
-      final worker = await SupabaseService.fetchWorkerByCategory(
-        widget.service.category,
-      );
-      debugPrint('[BookingConfirm] worker=$worker, createdBookingId=$createdBookingId');
-      if (worker != null && createdBookingId != null) {
-        final assigned = await SupabaseService.assignWorker(
-          createdBookingId,
-          worker.id,
-          worker.name,
-        );
-        debugPrint('[BookingConfirm] assignWorker result=$assigned');
-        if (assigned) assignedWorker = worker;
-      }
-    } catch (e, st) {
-      debugPrint('[BookingConfirm] ERROR: $e\n$st');
-    } finally {
-      if (mounted) setState(() => _isBooking = false);
-    }
-
-    if (!mounted) return;
+    final bookingId = 'BK${100 + random.nextInt(900)}';
     showModalBottomSheet(
       isDismissible: false,
       enableDrag: false,
       context: context,
-      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -152,7 +70,6 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
         bookingId: bookingId,
         date: widget.date,
         time: widget.time,
-        worker: assignedWorker,
         onDone: () {
           Navigator.pop(context);
           Navigator.pop(context);
@@ -268,7 +185,7 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
                         hintText: 'Enter coupon code',
                         hintStyle: TextStyle(color: Colors.grey.shade400),
                         filled: true,
-                        fillColor: const Color(0xFFFFF3EE).withOpacity(0.2),
+                        fillColor: const Color(0xFFFFF3EE).withValues(alpha: 0.2),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 12,
@@ -276,7 +193,7 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
                           borderSide: BorderSide(
-                            color: Colors.black.withOpacity(0.06),
+                            color: Colors.black.withValues(alpha: 0.06),
                             width: 1,
                           ),
                         ),
@@ -303,13 +220,13 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
               ),
               if (_couponApplied) ...[
                 const SizedBox(height: 12),
-                Row(
+                const Row(
                   children: [
-                    const Icon(Icons.check_circle, color: Color(0xFF22C55E), size: 18),
-                    const SizedBox(width: 8),
+                    Icon(Icons.check_circle, color: Color(0xFF22C55E), size: 18),
+                    SizedBox(width: 8),
                     Text(
                       'PRONTO15 applied! 15% off',
-                      style: const TextStyle(color: Color(0xFF22C55E)),
+                      style: TextStyle(color: Color(0xFF22C55E)),
                     ),
                   ],
                 ),
@@ -367,22 +284,19 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
                               const SizedBox(height: 16),
                               ...List.generate(kAddresses.length, (index) {
                                 final addr = kAddresses[index];
-                                return Material(
-                                  color: Colors.transparent,
-                                  child: ListTile(
-                                    leading: const Icon(Icons.location_on, color: Color(0xFFE8470A)),
-                                    title: Text(addr.label),
-                                    subtitle: Text(addr.fullAddress),
-                                    trailing: _selectedAddressIndex == index
-                                        ? const Icon(Icons.check_circle, color: Color(0xFFE8470A))
-                                        : null,
-                                    onTap: () {
-                                      setState(() {
-                                        _selectedAddressIndex = index;
-                                      });
-                                      Navigator.pop(context);
-                                    },
-                                  ),
+                                return ListTile(
+                                  leading: const Icon(Icons.location_on, color: Color(0xFFE8470A)),
+                                  title: Text(addr.label),
+                                  subtitle: Text(addr.fullAddress),
+                                  trailing: _selectedAddressIndex == index
+                                      ? const Icon(Icons.check_circle, color: Color(0xFFE8470A))
+                                      : null,
+                                  onTap: () {
+                                    setState(() {
+                                      _selectedAddressIndex = index;
+                                    });
+                                    Navigator.pop(context);
+                                  },
                                 );
                               }),
                             ],
@@ -424,7 +338,7 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),
@@ -454,26 +368,16 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: ScaleOnPress(
-                  onTap: _isBooking ? () {} : _confirmBooking,
+                  onTap: _confirmBooking,
                   child: ElevatedButton(
-                    onPressed: _isBooking ? null : () {},
+                    onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
-                    child: _isBooking
-                        ? const SizedBox(
-                            height: 22,
-                            width: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2.5,
-                              color: Colors.white,
-                            ),
-                          )
-                        : const Text(
-                            'Confirm Booking',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
-                          ),
+                    child: const Text(
+                      'Confirm Booking',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
               ),
@@ -492,12 +396,12 @@ class _BookingConfirmScreenState extends State<BookingConfirmScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),
@@ -515,176 +419,75 @@ class _SuccessSheet extends StatelessWidget {
   final String bookingId;
   final String date;
   final String time;
-  final Worker? worker;
   final VoidCallback onDone;
 
   const _SuccessSheet({
     required this.bookingId,
     required this.date,
     required this.time,
-    this.worker,
     required this.onDone,
   });
 
-  Future<void> _callWorker(String phone) async {
-    final uri = Uri(scheme: 'tel', path: phone);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: const BoxDecoration(
-                color: Color(0xFF22C55E),
-                shape: BoxShape.circle,
+    return Container(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 80,
+            height: 80,
+            decoration: const BoxDecoration(
+              color: Color(0xFF22C55E),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.check,
+              color: Colors.white,
+              size: 48,
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Booking Confirmed!',
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Booking ID: $bookingId',
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Our professional will arrive on\n$date at $time',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+          const Divider(height: 32),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: onDone,
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
-              child: const Icon(
-                Icons.check,
-                color: Colors.white,
-                size: 48,
-              ),
+              child: const Text('View My Bookings'),
             ),
-            const SizedBox(height: 24),
-            const Text(
-              'Booking Confirmed!',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Booking ID: $bookingId',
-              style: TextStyle(color: Colors.grey.shade600),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Our professional will arrive on\n$date at $time',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600),
-            ),
-            // ── Worker card ──────────────────────────────────────────────
-            if (worker != null) ...[
-              const SizedBox(height: 20),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFF8F3),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: Colors.black.withOpacity(0.06),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    // Avatar
-                    CircleAvatar(
-                      radius: 24,
-                      backgroundImage: worker!.avatarUrl.isNotEmpty
-                          ? NetworkImage(worker!.avatarUrl)
-                          : null,
-                      backgroundColor: const Color(0xFFE8470A).withOpacity(0.15),
-                      child: worker!.avatarUrl.isEmpty
-                          ? Text(
-                              worker!.name.isNotEmpty
-                                  ? worker!.name[0].toUpperCase()
-                                  : '?',
-                              style: const TextStyle(
-                                color: Color(0xFFE8470A),
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                            )
-                          : null,
-                    ),
-                    const SizedBox(width: 12),
-                    // Name + rating
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            worker!.name,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.star_rounded,
-                                size: 15,
-                                color: Color(0xFFF59E0B),
-                              ),
-                              const SizedBox(width: 3),
-                              Text(
-                                worker!.rating.toStringAsFixed(1),
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.grey.shade700,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Call button
-                    if (worker!.phone.isNotEmpty)
-                      IconButton(
-                        onPressed: () => _callWorker(worker!.phone),
-                        icon: const Icon(
-                          Icons.call_rounded,
-                          color: Color(0xFF22C55E),
-                        ),
-                        tooltip: 'Call worker',
-                        style: IconButton.styleFrom(
-                          backgroundColor:
-                              const Color(0xFF22C55E).withOpacity(0.1),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-            // ─────────────────────────────────────────────────────────────
-            const Divider(height: 32),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: onDone,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text('View My Bookings'),
-              ),
-            ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pop(context);
-                Navigator.pop(context);
-              },
-              child: const Text('Back to Home'),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            child: const Text('Back to Home'),
+          ),
+        ],
       ),
     );
   }

@@ -41,12 +41,12 @@ class HelpScreen extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 15,
               offset: const Offset(0, 4),
             ),
@@ -102,12 +102,12 @@ class HelpScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),
@@ -158,12 +158,12 @@ class HelpScreen extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),
@@ -188,23 +188,20 @@ class HelpScreen extends StatelessWidget {
                 const SnackBar(content: Text('Calling support...')),
               );
             },
-            child: Material(
-              color: Colors.transparent,
-              child: ListTile(
-                leading: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF3EE),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.phone, color: Color(0xFFE8470A)),
+            child: ListTile(
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF3EE),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                title: const Text('Call Us'),
-                subtitle: const Text('+91 1800-XXX-XXXX'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
+                child: const Icon(Icons.phone, color: Color(0xFFE8470A)),
               ),
+              title: const Text('Call Us'),
+              subtitle: const Text('+91 1800-XXX-XXXX'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {},
             ),
           ),
           ScaleOnPress(
@@ -213,23 +210,20 @@ class HelpScreen extends StatelessWidget {
                 const SnackBar(content: Text('Opening email...')),
               );
             },
-            child: Material(
-              color: Colors.transparent,
-              child: ListTile(
-                leading: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF3EE),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.email, color: Color(0xFFE8470A)),
+            child: ListTile(
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF3EE),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                title: const Text('Email Us'),
-                subtitle: const Text('support@pronto.com'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
+                child: const Icon(Icons.email, color: Color(0xFFE8470A)),
               ),
+              title: const Text('Email Us'),
+              subtitle: const Text('support@pronto.com'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {},
             ),
           ),
           ScaleOnPress(
@@ -238,23 +232,20 @@ class HelpScreen extends StatelessWidget {
                 const SnackBar(content: Text('Starting chat...')),
               );
             },
-            child: Material(
-              color: Colors.transparent,
-              child: ListTile(
-                leading: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF3EE),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.chat, color: Color(0xFFE8470A)),
+            child: ListTile(
+              leading: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF3EE),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                title: const Text('Live Chat'),
-                subtitle: const Text('Avg response 2 mins'),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () {},
+                child: const Icon(Icons.chat, color: Color(0xFFE8470A)),
               ),
+              title: const Text('Live Chat'),
+              subtitle: const Text('Avg response 2 mins'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {},
             ),
           ),
           const SizedBox(height: 16),

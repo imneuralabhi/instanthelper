@@ -18,7 +18,7 @@ class NotificationsScreen extends StatelessWidget {
         separatorBuilder: (_, __) => Divider(
           height: 1,
           thickness: 1,
-          color: Colors.black.withOpacity(0.03),
+          color: Colors.black.withValues(alpha: 0.03),
         ),
         itemBuilder: (context, index) {
           final notif = kNotifications[index];
@@ -27,7 +27,7 @@ class NotificationsScreen extends StatelessWidget {
             leading: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: notif.iconColor.withOpacity(0.08),
+                color: notif.iconColor.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(notif.icon, color: notif.iconColor, size: 22),

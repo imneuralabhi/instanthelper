@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import '../data/dummy_data.dart';
-import '../services/supabase_service.dart';
-import '../models/wallet_model.dart' as wallet_model;
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../widgets/scale_on_press.dart';
 
 class WalletScreen extends StatefulWidget {
@@ -13,43 +10,6 @@ class WalletScreen extends StatefulWidget {
 }
 
 class _WalletScreenState extends State<WalletScreen> {
-  double _balance = 0.0;
-  bool _isLoadingBalance = true;
-  List<wallet_model.TransactionModel> _transactions = [];
-  bool _isLoadingTxns = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadWalletData();
-  }
-
-  Future<void> _loadWalletData() async {
-    final userId = Supabase.instance.client.auth.currentUser?.id;
-    if (userId == null) {
-      // No logged-in user — show dummy data
-      setState(() {
-        _balance = kUser.wallet;
-        _isLoadingBalance = false;
-        _isLoadingTxns = false;
-      });
-      return;
-    }
-
-    // Fetch balance and transactions concurrently
-    final results = await Future.wait([
-      SupabaseService.fetchBalance(userId),
-      SupabaseService.fetchTransactions(userId),
-    ]);
-
-    if (!mounted) return;
-    setState(() {
-      _balance = results[0] as double;
-      _isLoadingBalance = false;
-      _transactions = results[1] as List<wallet_model.TransactionModel>;
-      _isLoadingTxns = false;
-    });
-  }
   void _showAddMoneySheet() {
     showModalBottomSheet(
       context: context,
@@ -82,10 +42,10 @@ class _WalletScreenState extends State<WalletScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF3EE).withOpacity(0.3),
+                      color: const Color(0xFFFFF3EE).withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFE8470A).withOpacity(0.12),
+                        color: const Color(0xFFE8470A).withValues(alpha: 0.12),
                         width: 1,
                       ),
                     ),
@@ -109,7 +69,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 hintText: 'Enter custom amount',
                 hintStyle: TextStyle(color: Colors.grey.shade400),
                 filled: true,
-                fillColor: const Color(0xFFFFF3EE).withOpacity(0.2),
+                fillColor: const Color(0xFFFFF3EE).withValues(alpha: 0.2),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 12,
@@ -117,7 +77,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     width: 1,
                   ),
                 ),
@@ -186,7 +146,7 @@ class _WalletScreenState extends State<WalletScreen> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFE8470A).withOpacity(0.25),
+            color: const Color(0xFFE8470A).withValues(alpha: 0.25),
             blurRadius: 20,
             offset: const Offset(0, 6),
           ),
@@ -201,9 +161,7 @@ class _WalletScreenState extends State<WalletScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            _isLoadingBalance
-                ? '...'
-                : '₹${_balance.toStringAsFixed(2)}',
+            '₹${kUser.wallet.toStringAsFixed(2)}',
             style: const TextStyle(
               color: Colors.white,
               fontSize: 32,
@@ -253,21 +211,21 @@ class _WalletScreenState extends State<WalletScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: Colors.black.withOpacity(0.04),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.02),
-              blurRadius: 15,
-              offset: const Offset(0, 4),
-            ),
-          ],
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: Colors.black.withValues(alpha: 0.04),
+          width: 1,
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 15,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -278,71 +236,30 @@ class _WalletScreenState extends State<WalletScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
-            if (_isLoadingTxns)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
-                child: Center(child: CircularProgressIndicator()),
-              )
-            else if (_transactions.isEmpty)
-              // Fall back to dummy transactions when Supabase returns nothing
-              ...kTransactions.map((tx) => Material(
-                    color: Colors.transparent,
-                    child: ListTile(
-                      leading: CircleAvatar(
-                        backgroundColor: tx.color.withOpacity(0.1),
-                        child: Icon(
-                            tx.isCredit ? Icons.add : Icons.remove,
-                            color: tx.color,
-                            size: 20),
-                      ),
-                      title: Text(tx.description,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w500, fontSize: 14)),
-                      subtitle: Text(tx.date,
-                          style: TextStyle(
-                              color: Colors.grey.shade600, fontSize: 12)),
-                      trailing: Text(
-                        '${tx.isCredit ? '+' : '-'}₹${tx.amount.replaceAll('₹', '')}',
-                        style: TextStyle(
-                            color: tx.color,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15),
-                      ),
-                    ),
-                  ))
-            else
-              ..._transactions.map((tx) {
-                final isCredit = tx.isCredit;
-                final color = isCredit
-                    ? const Color(0xFF22C55E)
-                    : const Color(0xFFEF4444);
-                return Material(
-                  color: Colors.transparent,
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: color.withOpacity(0.1),
-                      child: Icon(tx.typeIcon, color: color, size: 20),
-                    ),
-                    title: Text(
-                      tx.description ?? tx.type,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w500, fontSize: 14),
-                    ),
-                    subtitle: Text(
-                      tx.createdAt.toLocal().toString().substring(0, 10),
-                      style:
-                          TextStyle(color: Colors.grey.shade600, fontSize: 12),
-                    ),
-                    trailing: Text(
-                      tx.amountDisplay,
-                      style: TextStyle(
-                          color: color,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15),
-                    ),
+            ...kTransactions.map((tx) {
+              return ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: tx.color.withValues(alpha: 0.1),
+                  child: Icon(tx.isCredit ? Icons.add : Icons.remove, color: tx.color, size: 20),
+                ),
+                title: Text(
+                  tx.description,
+                  style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14),
+                ),
+                subtitle: Text(
+                  tx.date,
+                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                ),
+                trailing: Text(
+                  '${tx.isCredit ? '+' : '-'}₹${tx.amount.replaceAll('₹', '')}',
+                  style: TextStyle(
+                    color: tx.color,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
                   ),
-                );
-              }),
+                ),
+              );
+            }),
           ],
         ),
       ),

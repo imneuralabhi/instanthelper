@@ -127,7 +127,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF22C55E).withOpacity(0.1),
+                              color: const Color(0xFF22C55E).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: const Text(
@@ -214,12 +214,12 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? const Color(0xFFE8470A)
-                                    : const Color(0xFFFFF3EE).withOpacity(0.3),
+                                    : const Color(0xFFFFF3EE).withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
                                   color: isSelected
                                       ? const Color(0xFFE8470A)
-                                      : const Color(0xFFE8470A).withOpacity(0.05),
+                                      : const Color(0xFFE8470A).withValues(alpha: 0.05),
                                   width: 1,
                                 ),
                               ),
@@ -267,12 +267,12 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? const Color(0xFFE8470A)
-                                  : const Color(0xFFFFF3EE).withOpacity(0.3),
+                                  : const Color(0xFFFFF3EE).withValues(alpha: 0.3),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: isSelected
                                     ? const Color(0xFFE8470A)
-                                    : const Color(0xFFE8470A).withOpacity(0.05),
+                                    : const Color(0xFFE8470A).withValues(alpha: 0.05),
                                 width: 1,
                               ),
                             ),
@@ -314,7 +314,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),
@@ -391,12 +391,12 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.black.withOpacity(0.04),
+          color: Colors.black.withValues(alpha: 0.04),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),
@@ -418,7 +418,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
             width: 28,
             height: 28,
             decoration: BoxDecoration(
-              color: const Color(0xFFE8470A).withOpacity(0.1),
+              color: const Color(0xFFE8470A).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Center(

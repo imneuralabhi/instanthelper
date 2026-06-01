@@ -124,38 +124,38 @@ const kUser = UserModel(
 );
 
 final List<PromoModel> kPromos = [
-  PromoModel(
+  const PromoModel(
     title: '15% OFF',
     subtitle: 'On your first booking',
     code: 'PRONTO15',
-    color: const Color(0xFFE8470A),
+    color: Color(0xFFE8470A),
     icon: Icons.cleaning_services,
   ),
-  PromoModel(
+  const PromoModel(
     title: 'FREE AC Check',
     subtitle: 'Book AC service today',
     code: 'FREEAC',
-    color: const Color(0xFF2563EB),
+    color: Color(0xFF2563EB),
     icon: Icons.ac_unit,
   ),
-  PromoModel(
+  const PromoModel(
     title: '₹100 Cashback',
     subtitle: 'On wallet recharge ₹500+',
     code: 'WALLET100',
-    color: const Color(0xFF7C3AED),
+    color: Color(0xFF7C3AED),
     icon: Icons.account_balance_wallet,
   ),
-  PromoModel(
+  const PromoModel(
     title: 'Refer & Earn',
     subtitle: 'Get ₹50 per referral',
     code: 'REFER50',
-    color: const Color(0xFF059669),
+    color: Color(0xFF059669),
     icon: Icons.card_giftcard,
   ),
 ];
 
 final List<ServiceModel> kServices = [
-  ServiceModel(
+  const ServiceModel(
     id: 'c1',
     name: 'Home Deep Clean',
     category: 'Cleaning',
@@ -168,7 +168,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.cleaning_services,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'c2',
     name: 'Sofa Cleaning',
     category: 'Cleaning',
@@ -181,7 +181,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.weekend,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'c3',
     name: 'Kitchen Deep Clean',
     category: 'Cleaning',
@@ -194,7 +194,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.kitchen,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'c4',
     name: 'Bathroom Cleaning',
     category: 'Cleaning',
@@ -206,7 +206,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.bathtub,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'c5',
     name: 'Full Home Clean',
     category: 'Cleaning',
@@ -219,7 +219,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.home,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'l1',
     name: 'Wash & Fold',
     category: 'Laundry',
@@ -232,7 +232,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.local_laundry_service,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'l2',
     name: 'Dry Cleaning',
     category: 'Laundry',
@@ -244,7 +244,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.dry_cleaning,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'l3',
     name: 'Steam Iron',
     category: 'Laundry',
@@ -256,7 +256,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.iron,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'l4',
     name: 'Curtain Wash',
     category: 'Laundry',
@@ -268,7 +268,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.curtains,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'l5',
     name: 'Shoe Cleaning',
     category: 'Laundry',
@@ -280,7 +280,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.sports_handball,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'a1',
     name: 'AC Service',
     category: 'AC Repair',
@@ -293,7 +293,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.ac_unit,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'a2',
     name: 'Gas Refill',
     category: 'AC Repair',
@@ -306,7 +306,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.gas_meter,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'a3',
     name: 'AC Installation',
     category: 'AC Repair',
@@ -319,7 +319,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.handyman,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'a4',
     name: 'AC Uninstallation',
     category: 'AC Repair',
@@ -331,7 +331,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.construction,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'a5',
     name: 'AC Deep Clean',
     category: 'AC Repair',
@@ -344,7 +344,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.water_drop,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'r1',
     name: 'Plumbing Fix',
     category: 'Repairs',
@@ -357,7 +357,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.plumbing,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'r2',
     name: 'Electrical Fix',
     category: 'Repairs',
@@ -370,7 +370,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.electrical_services,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'r3',
     name: 'Carpentry',
     category: 'Repairs',
@@ -383,7 +383,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.carpenter,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'r4',
     name: 'Appliance Repair',
     category: 'Repairs',
@@ -396,7 +396,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.settings,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'r5',
     name: 'Lock & Key',
     category: 'Repairs',
@@ -408,7 +408,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.lock,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'p1',
     name: 'Single Wall Paint',
     category: 'Painting',
@@ -421,7 +421,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.format_paint,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'p2',
     name: 'Single Room Paint',
     category: 'Painting',
@@ -434,7 +434,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.house,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'p3',
     name: 'Full Home Paint',
     category: 'Painting',
@@ -447,7 +447,7 @@ final List<ServiceModel> kServices = [
     isPopular: true,
     icon: Icons.home_work,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'p4',
     name: 'Door Painting',
     category: 'Painting',
@@ -459,7 +459,7 @@ final List<ServiceModel> kServices = [
     isPopular: false,
     icon: Icons.door_front_door,
   ),
-  ServiceModel(
+  const ServiceModel(
     id: 'p5',
     name: 'Exterior Paint',
     category: 'Painting',
@@ -475,7 +475,7 @@ final List<ServiceModel> kServices = [
 ];
 
 final List<BookingModel> kBookings = [
-  BookingModel(
+  const BookingModel(
     id: 'BK001',
     serviceName: 'Home Deep Clean',
     category: 'Cleaning',
@@ -485,7 +485,7 @@ final List<BookingModel> kBookings = [
     price: 299,
     icon: Icons.cleaning_services,
   ),
-  BookingModel(
+  const BookingModel(
     id: 'BK002',
     serviceName: 'AC Service',
     category: 'AC Repair',
@@ -495,7 +495,7 @@ final List<BookingModel> kBookings = [
     price: 499,
     icon: Icons.ac_unit,
   ),
-  BookingModel(
+  const BookingModel(
     id: 'BK003',
     serviceName: 'Plumbing Fix',
     category: 'Repairs',
@@ -505,7 +505,7 @@ final List<BookingModel> kBookings = [
     price: 199,
     icon: Icons.plumbing,
   ),
-  BookingModel(
+  const BookingModel(
     id: 'BK004',
     serviceName: 'Sofa Cleaning',
     category: 'Cleaning',
@@ -515,7 +515,7 @@ final List<BookingModel> kBookings = [
     price: 499,
     icon: Icons.weekend,
   ),
-  BookingModel(
+  const BookingModel(
     id: 'BK005',
     serviceName: 'Steam Iron',
     category: 'Laundry',
@@ -528,15 +528,15 @@ final List<BookingModel> kBookings = [
 ];
 
 final List<AddressModel> kAddresses = [
-  AddressModel(
+  const AddressModel(
     label: 'Home',
     fullAddress: 'B-42, Sector 15, Noida, UP 201301',
   ),
-  AddressModel(
+  const AddressModel(
     label: 'Work',
     fullAddress: 'Tower A, Cyber City, Gurugram, HR 122002',
   ),
-  AddressModel(
+  const AddressModel(
     label: 'Other',
     fullAddress: '12, MG Road, Bangalore, KA 560001',
   ),
@@ -578,75 +578,75 @@ Map<String, List<String>> kServiceIncludes = {
 const List<String> kCouponCodes = ['PRONTO15', 'FREEAC', 'WALLET100', 'REFER50'];
 
 final List<TransactionModel> kTransactions = [
-  TransactionModel(
+  const TransactionModel(
     amount: '₹100',
     description: 'Cashback - WALLET100',
     date: '10 May',
-    color: const Color(0xFF22C55E),
+    color: Color(0xFF22C55E),
     isCredit: true,
   ),
-  TransactionModel(
+  const TransactionModel(
     amount: '₹299',
     description: 'Home Deep Clean',
     date: '12 May',
-    color: const Color(0xFFEF4444),
+    color: Color(0xFFEF4444),
     isCredit: false,
   ),
-  TransactionModel(
+  const TransactionModel(
     amount: '₹50',
     description: 'Referral Bonus',
     date: '8 May',
-    color: const Color(0xFF22C55E),
+    color: Color(0xFF22C55E),
     isCredit: true,
   ),
-  TransactionModel(
+  const TransactionModel(
     amount: '₹149',
     description: 'Steam Iron',
     date: '1 May',
-    color: const Color(0xFFEF4444),
+    color: Color(0xFFEF4444),
     isCredit: false,
   ),
-  TransactionModel(
+  const TransactionModel(
     amount: '₹200',
     description: 'Added to Wallet',
     date: '28 Apr',
-    color: const Color(0xFF22C55E),
+    color: Color(0xFF22C55E),
     isCredit: true,
   ),
 ];
 
 final List<NotificationModel> kNotifications = [
-  NotificationModel(
+  const NotificationModel(
     icon: Icons.check_circle,
-    iconColor: const Color(0xFF22C55E),
+    iconColor: Color(0xFF22C55E),
     title: 'Booking Confirmed',
     body: 'Your AC Service on 30 May is confirmed',
     time: '2 hrs ago',
   ),
-  NotificationModel(
+  const NotificationModel(
     icon: Icons.local_offer,
-    iconColor: const Color(0xFFE8470A),
+    iconColor: Color(0xFFE8470A),
     title: 'Special Offer!',
     body: 'Get 20% off on your next cleaning booking',
     time: '1 day ago',
   ),
-  NotificationModel(
+  const NotificationModel(
     icon: Icons.person,
-    iconColor: const Color(0xFF2563EB),
+    iconColor: Color(0xFF2563EB),
     title: 'Pro Assigned',
     body: 'Rajesh Kumar will service your home',
     time: '2 days ago',
   ),
-  NotificationModel(
+  const NotificationModel(
     icon: Icons.star,
-    iconColor: const Color(0xFFFBBF24),
+    iconColor: Color(0xFFFBBF24),
     title: 'Rate Your Service',
     body: 'How was your Home Deep Clean?',
     time: '5 days ago',
   ),
-  NotificationModel(
+  const NotificationModel(
     icon: Icons.account_balance_wallet,
-    iconColor: const Color(0xFF7C3AED),
+    iconColor: Color(0xFF7C3AED),
     title: 'Wallet Credited',
     body: '₹100 cashback added to your wallet',
     time: '1 week ago',

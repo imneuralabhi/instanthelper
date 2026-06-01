@@ -44,10 +44,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF3EE).withOpacity(0.3),
+                      color: const Color(0xFFFFF3EE).withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: const Color(0xFFE8470A).withOpacity(0.12),
+                        color: const Color(0xFFE8470A).withValues(alpha: 0.12),
                         width: 1,
                       ),
                     ),
@@ -71,7 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 hintText: 'Enter custom amount',
                 hintStyle: TextStyle(color: Colors.grey.shade400),
                 filled: true,
-                fillColor: const Color(0xFFFFF3EE).withOpacity(0.2),
+                fillColor: const Color(0xFFFFF3EE).withValues(alpha: 0.2),
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,
                   vertical: 12,
@@ -79,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     width: 1,
                   ),
                 ),
@@ -143,7 +143,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey.shade300),
                 borderRadius: BorderRadius.circular(16),
-                color: const Color(0xFFFFF3EE).withOpacity(0.3),
+                color: const Color(0xFFFFF3EE).withValues(alpha: 0.3),
               ),
               child: Text(
                 kUser.referralCode,
@@ -215,7 +215,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFE8470A).withOpacity(0.2),
+            color: const Color(0xFFE8470A).withValues(alpha: 0.2),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),
@@ -256,7 +256,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     Text(
                       kUser.email,
-                      style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12),
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 12),
                     ),
                   ],
                 ),
@@ -285,12 +285,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 15,
               offset: const Offset(0, 4),
             ),
@@ -342,12 +342,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.02),
+              color: Colors.black.withValues(alpha: 0.02),
               blurRadius: 15,
               offset: const Offset(0, 4),
             ),
@@ -409,35 +409,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildMenuItem(IconData icon, String title, String subtitle, VoidCallback onTap) {
-    return Material(
-      color: Colors.transparent,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFF3EE),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Icon(icon, color: const Color(0xFFE8470A), size: 20),
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      leading: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF3EE),
+          borderRadius: BorderRadius.circular(10),
         ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1C1C1C),
-          ),
-        ),
-        subtitle: subtitle.isNotEmpty
-            ? Text(
-                subtitle,
-                style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
-              )
-            : null,
-        trailing: Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20),
-        onTap: onTap,
+        child: Icon(icon, color: const Color(0xFFE8470A), size: 20),
       ),
+      title: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: Color(0xFF1C1C1C),
+        ),
+      ),
+      subtitle: subtitle.isNotEmpty
+          ? Text(
+              subtitle,
+              style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
+            )
+          : null,
+      trailing: Icon(Icons.chevron_right, color: Colors.grey.shade400, size: 20),
+      onTap: onTap,
     );
   }
 }
