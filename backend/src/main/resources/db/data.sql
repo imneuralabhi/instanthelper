@@ -16,7 +16,15 @@ INSERT INTO services (name, category, description, image_url, base_price, discou
 ('AC Installation', 'AC Repair', 'Professional AC installation with proper mounting and electrical setup.', 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400', 1999.00, 1499.00, 90, 4.7, true, false),
 ('Plumbing Repair', 'Repairs', 'Expert plumbing repair for leaks, clogs, pipe replacement, and fixture installation.', 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400', 499.00, 349.00, 60, 4.6, true, false),
 ('Electrical Repair', 'Repairs', 'Safe and reliable electrical repair for wiring, switches, outlets, and fixtures.', 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400', 599.00, 399.00, 60, 4.5, true, true),
-('Painting & Touch-up', 'Painting', 'Professional wall painting, touch-ups, and decorative finishes for your home.', 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400', 2999.00, 2499.00, 180, 4.8, true, false);
+('Painting & Touch-up', 'Painting', 'Professional wall painting, touch-ups, and decorative finishes for your home.', 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400', 2999.00, 2499.00, 180, 4.8, true, false),
+('Laptop Repair', 'Tech Services', 'Diagnosis and repair - 90 min', 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400', 999.00, 799.00, 90, 4.8, true, true),
+('Desktop Repair', 'Tech Services', 'OS and hardware - 60 min', 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400', 899.00, 699.00, 60, 4.7, true, false),
+('WiFi Setup', 'Tech Services', 'Router and range - 45 min', 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400', 499.00, 349.00, 45, 4.9, true, false),
+('Printer Setup', 'Tech Services', 'Driver and wireless - 30 min', 'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=400', 399.00, 299.00, 30, 4.6, true, false),
+('Bike Service', 'Vehicle Services', 'General service - 120 min', 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=400', 1499.00, 1199.00, 120, 4.8, true, true),
+('Bike Washing', 'Vehicle Services', 'Foam and pressure wash - 45 min', 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400', 399.00, 299.00, 45, 4.7, true, false),
+('Emergency Breakdown', 'Vehicle Services', 'On-spot assistance - 60 min', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400', 999.00, 799.00, 60, 4.9, true, true);
+
 
 -- Offer Banners
 INSERT INTO offer_banners (title, subtitle, image_url, cta_text, cta_action, is_active, display_order) VALUES

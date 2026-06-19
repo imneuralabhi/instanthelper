@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../constants/colors.dart';
 import 'main_shell.dart';
 
@@ -56,24 +55,17 @@ class _CustomerAuthScreenState extends State<CustomerAuthScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await Supabase.instance.client.auth.signInWithOtp(phone: _fullPhone);
       if (mounted) {
         setState(() => _isOtpStep = true);
         _startResendCooldown();
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ OTP sent to $_fullPhone')),
-        );
-      }
-    } on AuthException catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ ${e.message}')),
+          SnackBar(content: Text('✅ Demo OTP step started for $_fullPhone')),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('❌ An unexpected error occurred: $e')),
+          SnackBar(content: Text('❌ Failed to start login: $e')),
         );
       }
     } finally {
@@ -87,12 +79,10 @@ class _CustomerAuthScreenState extends State<CustomerAuthScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await Supabase.instance.client.auth.verifyOTP(
-        phone: _fullPhone,
-        token: _otpController.text.trim(),
-        type: OtpType.sms,
-      );
-
+      final enteredOtp = _otpController.text.trim();
+      if (enteredOtp.length != 6) {
+        throw const FormatException('OTP must be 6 digits');
+      }
       if (mounted) {
         Navigator.pushAndRemoveUntil(
           context,
@@ -100,16 +90,10 @@ class _CustomerAuthScreenState extends State<CustomerAuthScreen> {
           (route) => false,
         );
       }
-    } on AuthException {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid OTP. Please try again.')),
-        );
-      }
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Invalid OTP. Please try again.')),
+          const SnackBar(content: Text('Enter any 6-digit OTP to continue.')),
         );
       }
     } finally {
